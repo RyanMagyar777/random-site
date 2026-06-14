@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random Number Link Generator</title>
+<style>
+  body {
+    background: radial-gradient(circle, #111, #000);
+    color: white;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    text-align: center;
+  }
+  h1 { font-size: 1.8rem; margin-bottom: 20px; }
+  #number {
+    font-size: 3rem;
+    color: #00ffcc;
+    margin: 20px;
+  }
+  button {
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: linear-gradient(90deg, #ff0066, #00ccff);
+    color: white;
+    transition: transform 0.2s, background 0.3s;
+  }
+  button:hover {
+    transform: scale(1.08);
+    background: linear-gradient(90deg, #00ccff, #ff0066);
+  }
+</style>
+</head>
+<body>
+
+<h1>🎲 Random Number Link Generator</h1>
+<div id="number">000000</div>
+<button onclick="generateRandom()">Generate & Visit</button>
+
+<script>
+function generateRandom() {
+  const num = Math.floor(Math.random() * 999999) + 1;
+  document.getElementById("number").textContent = num;
+
+  const domains = [
+    ".webflow.io",
+    ".website-name.io",
+    ".com",
+    ".net",
+    ".org"
+  ];
+
+  const randomDomain = domains[Math.floor(Math.random() * domains.length)];
+  const url = `https://${num}${randomDomain}/`;
+
+  // Open in a new tab
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
